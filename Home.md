@@ -70,3 +70,23 @@ Add an optional "switch" argument to `ArgumentParser`'s `switchArgs` table.
 ```nim
 parser.addSwitchArgument("-d", "--debug", false, "Enable debug printing.")
 ```
+
+## parse
+**Definition:**
+```nim
+proc parse*(argparser: ArgumentParser): Table[string, string] =
+```
+
+Parse the arguments and return a `Table[string, string]` containing all the arguments and flags.
+```nim
+let args = parser.parse()
+
+echo args["out"]
+echo args["debug"]
+```
+`parse()` returns `string` values for *every* parameter, so you will have to manually convert values to `int`s and `bool`s as needed.
+```nim
+import strutils  # for parseBool()
+
+let isDebug = parseBool(args["debug"])
+```
