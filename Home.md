@@ -8,6 +8,7 @@ type
   ArgumentParser* = ref object of RootObj
     programName*: string
     fullName*: string
+    author*: string
     description*: string
     version*: string
     requiredArgs: seq[RequiredArgument]
